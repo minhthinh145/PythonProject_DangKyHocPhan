@@ -9,6 +9,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.application.unit_of_work import UnitOfWork, get_uow
 from app.infrastructure.databases.connection import get_session
+from app.application.repositories.auth_repository import AuthRepository
+from app.application.services.auth_service import AuthService
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -73,3 +75,10 @@ async def get_unit_of_work(
 ) -> UnitOfWork:
     async with get_uow(session) as uow:
         yield uow
+
+async def get_auth_repository(session: AsyncSession = Depends(get_session)) -> AuthRepository:
+    return AuthRepository(session)
+
+
+async def get_auth_service(repository: AuthRepository = Depends(get_auth_repository)) -> AuthService:
+    return AuthService(repository)

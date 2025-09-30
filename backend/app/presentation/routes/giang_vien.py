@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 import asyncpg
-from app.api.deps import get_db_pool, authorize, get_current_user
+from app.presentation.deps import get_db_pool, authorize, get_current_user
 
 router = APIRouter(prefix="/giang-vien", tags=["giang-vien"])
 

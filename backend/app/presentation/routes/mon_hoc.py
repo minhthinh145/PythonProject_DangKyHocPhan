@@ -6,7 +6,7 @@ import asyncpg
 from asyncpg.exceptions import UniqueViolationError
 from fastapi import Query
 
-from app.api.deps import get_db_pool, get_current_user, authorize
+from app.presentation.deps import get_db_pool, get_current_user, authorize
 
 router = APIRouter(prefix="/mon-hoc", tags=["mon-hoc"])
 

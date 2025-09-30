@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from fastapi.encoders import jsonable_encoder
 
-from app.api.deps import get_unit_of_work
+from app.presentation.deps import get_unit_of_work
 from app.application.services.lop_hoc_phan_service import LopHocPhanService
 from app.application.unit_of_work import UnitOfWork
 

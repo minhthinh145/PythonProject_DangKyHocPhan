@@ -13,26 +13,8 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 from app.core.config import settings
-from app.api.routes.health import router as health_router
-from app.api.routes.momo import router_momo, router_payment
-from app.api.routes.auth import router as auth_router
-from app.api.routes.system import router_system, router_metadata, router_misc
-from app.api.routes.khoa import router as khoa_router
-from app.api.routes.mon_hoc import router as mon_hoc_router
-from app.api.routes.de_xuat_hoc_phan import router as de_xuat_router
-from app.api.routes.giang_vien import router as giang_vien_router
-from app.api.routes.hoc_phan import router as hoc_phan_router
-from app.api.routes.ghi_danh import router as ghi_danh_router
-from app.api.routes.tao_lop_hoc_phan import router as tao_lop_router
-from app.api.routes.dang_ky import router as dang_ky_router
-from app.api.routes.thoi_khoa_bieu import router_tkb, router_ls
-from app.api.routes.upload_excel import router as upload_excel_router
-from app.api.routes.thong_ke import router as thong_ke_router
-from app.api.routes.xoa_du_lieu import router as xoa_router
-from app.api.routes.cap_nhat import router as cap_nhat_router
-from app.api.routes.system import router as system_router
-from app.api.routes.pdt_stats import router as router_pdt_stats
-from app.api.routes.lop_hoc_phan import router as lop_hoc_phan_router
+from app.presentation.routes.lop_hoc_phan import router as lop_hoc_phan_router
+from app.presentation.routes.auth import router as auth_router
 
 logger = logging.getLogger("uvicorn")
 
@@ -92,31 +74,8 @@ uploads_dir.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=str(uploads_dir)), name="uploads")
 
 # Include routers (giữ prefix /api để FE không phải đổi)
-app.include_router(health_router,   prefix="/api")
-app.include_router(router_momo,     prefix="/api")
-app.include_router(router_payment,  prefix="/api")
 app.include_router(auth_router, prefix="/api")
-app.include_router(router_system,  prefix="/api")
-app.include_router(router_metadata, prefix="/api")
-app.include_router(router_misc,    prefix="/api")
-app.include_router(khoa_router, prefix="/api")
-app.include_router(mon_hoc_router, prefix="/api")
-app.include_router(de_xuat_router, prefix="/api")
-app.include_router(giang_vien_router, prefix="/api")
-app.include_router(hoc_phan_router, prefix="/api")
-app.include_router(ghi_danh_router, prefix="/api")
-app.include_router(tao_lop_router, prefix="/api")
-app.include_router(dang_ky_router, prefix="/api")
-app.include_router(router_tkb, prefix="/api")
-app.include_router(router_ls,  prefix="/api")
-app.include_router(upload_excel_router, prefix="/api")
-app.include_router(thong_ke_router, prefix="/api")
-app.include_router(xoa_router, prefix="/api")
-app.include_router(cap_nhat_router, prefix="/api")
-app.include_router(system_router, prefix="/api")
-app.include_router(router_pdt_stats, prefix="/api")
 app.include_router(lop_hoc_phan_router, prefix="/api")
-
 @app.get("/")
 async def root():
     return {"app": settings.APP_NAME, "status": "ok"}

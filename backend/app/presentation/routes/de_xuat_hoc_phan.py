@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from typing import List, Optional, Literal
 import asyncpg
 
-from app.api.deps import get_db_pool, get_current_user, authorize
+from app.presentation.deps import get_db_pool, get_current_user, authorize
 
 router = APIRouter(prefix="/de-xuat-hoc-phan", tags=["de-xuat-hoc-phan"])
 

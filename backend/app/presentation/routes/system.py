@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 import asyncpg
-from app.api.deps import get_db_pool, get_current_user, authorize
+from app.presentation.deps import get_db_pool, get_current_user, authorize
 
 # router cho /api/system/*
 router_system = APIRouter(prefix="/system", tags=["system"])
