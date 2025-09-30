@@ -1,0 +1,19 @@
+# Root-level sensitive folders
+.history/
+
+# Backend sensitive files and directories
+backend/.env
+backend/.env.*
+backend/*.key
+backend/*.pem
+backend/config/**/*.key
+backend/config/**/*.pem
+backend/**/__pycache__/
+backend/.history/
+# Frontend sensitive files and directories
+frontend/.env
+frontend/.env.*
+frontend/.pnp.*
+frontend/node_modules/
+frontend/.cache/
+frontend/.venv/
